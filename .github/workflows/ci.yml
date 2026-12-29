@@ -20,7 +20,7 @@ jobs:
           python-version: "3.13"
       - run: npm run test:coverage
       - run: npm run test:junit
-      - run: pip install git+https://github.com/Lamoara/req-trace@v1.0.0
+      - run: pip install git+https://github.com/Lamoara/req-trace@v1.0.1
       - name: Check traceability
         run: req-trace docs/requirements.md test-results.xml --project adsb-pfd --xlsx matrix.xlsx --docx report.docx
       - uses: actions/upload-artifact@v4
