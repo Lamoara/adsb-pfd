@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>adsb-pfd</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="display" aria-label="Primary flight display">
+      <h1 id="title">Loading…</h1>
+      <ul id="alerts" aria-live="polite"></ul>
+      <canvas id="pfd" role="img" aria-label="Attitude, speed, altitude, vertical speed and heading"></canvas>
+    </section>
+
+    <aside>
+      <div class="modes">
+        <button type="button" id="mode-replay" aria-pressed="true">Replay</button>
+        <button type="button" id="mode-live" aria-pressed="false">Live traffic</button>
+      </div>
+
+      <div id="replay">
+        <label for="recording">Recording</label>
+        <select id="recording">
+          <option value="take-off.json">Take-off from Barajas, A319</option>
+          <option value="landing.json">Landing at Barajas, B738</option>
+        </select>
+        <label for="position">Position <output id="time"></output></label>
+        <input type="range" id="position" min="0" step="0.1" value="0">
+        <div class="row">
+          <button type="button" id="play">Pause</button>
+          <label for="rate">Speed</label>
+          <select id="rate">
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="10">10×</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="live" hidden>
+        <p id="status">Loading traffic…</p>
+        <ul id="aircraft"></ul>
+      </div>
+
+      <footer>
+        <p>The pitch scale shows flight path angle, because ADS-B does not transmit pitch.</p>
+        <p>Not for navigation. Data: <a href="https://www.adsb.lol">adsb.lol</a>, ODbL 1.0.</p>
+      </footer>
+    </aside>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

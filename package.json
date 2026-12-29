@@ -1,13 +1,15 @@
 {
   "name": "adsb-pfd",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Primary flight display in the browser, driven by real ADS-B data",
   "type": "module",
   "private": true,
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
+    "start": "node server.mjs",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**",
+    "record": "node tools/record.mjs"
   }
 }
