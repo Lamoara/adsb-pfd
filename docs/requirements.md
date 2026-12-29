@@ -54,6 +54,61 @@ Verification: test
 Repeated or out of order samples shall be ignored.
 Verification: test
 
+## Attitude
+
+### PFD-ATT-001 Horizon movement
+The horizon shall rotate opposite to the roll and move down in a climb.
+Verification: test
+
+### PFD-ATT-002 Flight path angle
+The vertical position of the horizon shall show flight path angle, calculated
+from vertical speed and ground speed, and be labelled FPA. ADS-B does not
+transmit pitch.
+Verification: test
+
+### PFD-ATT-003 Roll not available
+Without roll data the horizon shall be replaced by an ATT flag. A level
+horizon shall not be shown.
+Verification: test
+
+## Speed
+
+### PFD-SPD-001 Speed source
+The display shall show indicated airspeed. If it is not available it shall
+show ground speed, labelled GS.
+Verification: test
+
+### PFD-SPD-002 Speed tape
+The speed tape shall be centred on the current value, increase upwards and
+have no marks below zero.
+Verification: test
+
+## Altitude and vertical speed
+
+### PFD-ALT-001 Altimeter setting
+Altitude shall be corrected with the QNH selected by the crew when it is
+transmitted, and be pressure altitude otherwise.
+Verification: test
+
+### PFD-ALT-002 Altimeter setting indication
+The display shall show STD on standard pressure and the QNH otherwise. The
+0.8 hPa resolution of ADS-B shall be taken into account.
+Verification: test
+
+### PFD-ALT-003 Altitude readout
+Altitude shall be shown to the nearest 10 ft, with dashes when not available.
+Verification: test
+
+### PFD-VS-001 Vertical speed source
+Vertical speed shall be barometric, or geometric when that is not available.
+Verification: test
+
+## Heading
+
+### PFD-HDG-001 Heading format
+Magnetic heading shall be shown with three digits, from 001 to 360.
+Verification: test
+
 ## Alerts
 
 ### PFD-ALR-001 Alert order
@@ -88,3 +143,13 @@ Verification: test
 ### PFD-ALR-007 Alerts without data
 An unavailable value shall not raise the alert that depends on it.
 Verification: test
+
+## Presentation
+
+### PFD-UI-001 Legibility
+All readouts shall be legible, without overlaps, in a 760 px wide display.
+Verification: inspection
+
+### PFD-UI-002 Replay without server
+Recorded flights shall work from a static web host.
+Verification: inspection
