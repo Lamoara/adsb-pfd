@@ -1,6 +1,6 @@
 {
   "name": "adsb-pfd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Primary flight display in the browser, driven by real ADS-B data",
   "type": "module",
   "private": true,
@@ -8,9 +8,9 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**",
-    "test:junit": "node --test --test-reporter=junit --test-reporter-destination=test-results.xml",
+    "test": "node --test \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** \"test/*.test.js\"",
+    "test:junit": "node --test --test-reporter=junit --test-reporter-destination=test-results.xml \"test/*.test.js\"",
     "record": "node tools/record.mjs"
   }
 }
