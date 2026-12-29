@@ -1,0 +1,77 @@
+:root {
+  --ground: #14181c;
+  --panel: #1b2127;
+  --line: #36414b;
+  --ink: #f4f6f8;
+  --dim: #a3afba;
+  --accent: #4fd8ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 15px/1.5 "B612", "DejaVu Sans", Verdana, sans-serif;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 300px;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+}
+h1 { margin: 0; font-size: 17px; font-weight: 600; }
+canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+#alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  min-height: 32px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+  font: 700 17px/32px "B612 Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+aside { display: flex; flex-direction: column; gap: 20px; }
+button, select {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+button { cursor: pointer; }
+button:hover:enabled { border-color: var(--dim); }
+button:disabled { color: var(--dim); cursor: not-allowed; opacity: .6; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#replay { display: grid; gap: 8px; }
+#replay select { width: 100%; }
+#replay > label { display: flex; justify-content: space-between; color: var(--dim); }
+output { font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.row select { width: auto; flex: 1; }
+#status { margin: 0 0 8px; color: var(--dim); }
+#aircraft { max-height: 480px; margin: 0; padding: 2px; overflow-y: auto; scrollbar-color: var(--line) transparent; list-style: none; }
+#aircraft button {
+  display: grid;
+  grid-template-columns: 1fr 52px 80px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 4px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#aircraft span:last-child { text-align: right; }
+footer { margin-top: auto; color: var(--dim); font-size: 13px; }
+footer p { margin: 0 0 8px; }
+a { color: var(--accent); }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 760px); padding: 12px; }
+}
