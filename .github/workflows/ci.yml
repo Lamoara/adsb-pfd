@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm run test:coverage
+      - run: npm run test:junit
+      - run: pip install git+https://github.com/Lamoara/req-trace@v1.0.0
+      - name: Check traceability
+        run: req-trace docs/requirements.md test-results.xml --project adsb-pfd --xlsx matrix.xlsx --docx report.docx
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            matrix.xlsx
+            report.docx
