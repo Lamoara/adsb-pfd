@@ -53,3 +53,38 @@ Verification: test
 ### PFD-TRK-004 Sample order
 Repeated or out of order samples shall be ignored.
 Verification: test
+
+## Alerts
+
+### PFD-ALR-001 Alert order
+Alerts shall be listed as warning, caution and advisory, in that order, each
+level in a different colour.
+Verification: test
+
+### PFD-ALR-002 Emergency codes
+Transponder codes 7500, 7600 and 7700 shall raise a warning.
+Verification: test
+
+### PFD-ALR-003 Bank angle
+Bank above 35 degrees to either side shall raise a caution, until it is back
+to 33 degrees or less.
+Verification: test
+
+### PFD-ALR-004 Altitude deviation
+After coming within 100 ft of the selected altitude, deviating more than
+300 ft from it shall raise a caution, until the error is 200 ft or less.
+Selecting another altitude shall cancel it.
+Verification: test
+
+### PFD-ALR-005 Speed below 10,000 ft
+Below 10,000 ft, more than 255 kt IAS shall raise an advisory, until the speed
+is 250 kt or less.
+Verification: test
+
+### PFD-ALR-006 Data failure
+Stale or lost data shall raise a caution.
+Verification: test
+
+### PFD-ALR-007 Alerts without data
+An unavailable value shall not raise the alert that depends on it.
+Verification: test
